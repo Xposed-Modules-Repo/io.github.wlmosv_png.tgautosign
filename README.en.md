@@ -18,7 +18,7 @@ The control panel lives inside Telegram: send `/jmb` in any chat.
 [![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
 [![API](https://img.shields.io/badge/libxposed-API%20102-8e44ad?labelColor=3d3d3d)](https://github.com/LSPosed/LSPlant)
-[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/LICENSE)
 [![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-8e44ad?labelColor=3d3d3d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
 
 **[Download the latest APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)** · [Source repo](https://github.com/wlmosv-png/TGAutoSign)
@@ -183,23 +183,19 @@ You installed a debug build. Uninstall it, then install the official APK from th
 
 ## 更新日志 · Changelog
 
+### v1.7.3 (173) — 2026-11-29
+
+**Fixed**: Account count inflated on Telegram 13.3 (2 accounts shown as 4). · Traversal missed non-contiguous account slots. · Two channels of the same version use different obfuscated names; per-version mapping cannot work. · Runtime self-healing never actually ran. · Self-healing results were not persisted, forcing a rescan on every cold start. · Scanning host dex on the main thread froze Telegram. · Failed lookups were cached permanently, blocking later recovery. · Contracts checking only "superclass is Object" were always true and admitted wrong classes. · The production verdict chain used first-match while two other chains used strongest-match. · Classification reason became permanently invisible after a retry. · Retry counter did not reset across days, causing a permanent "retries exhausted" state. · Re-adding the same bot after deletion inherited stale retry state. · False "unhealthy chain" report on the first verdict after a restart.
+
+**Changed**: Build version locked to 1.7.3 (173).
+
+**测试**: Unit tests cover the verdict and state layers.
+
 ### v1.7.2 (172) — 2026-11-13
 
 **New**: Runtime self-healing of host symbols. · Explicit status when symbol resolution fails.
 
 **Fixed**: Fixed misaligned APK entries that made Android 11+ reject installation. · Verdicts now take the strongest match instead of the first one in the word list. · Documentation wording no longer swallows an explicit verdict. · Fixed a cross-day state leak that could pin a target permanently. · Tightened verdict boundaries for panel announcements and quota wording.
-
-### v1.7.1 (171) — 2026-11-01
-
-**Fixed**: A target's fixed time is no longer bypassed by an all-day global window. · The heartbeat path no longer bypasses the sign-in gate. · The make-up window start is computed per target. · Account panels are no longer misread as sign-in failures. · Genuine rejections are still treated as failures.
-
-**New**: Mark a target as "not signed" again by hand.
-
-**Fixed**: Once a target is signed today, automatic verdicts no longer flip it. · Signed targets no longer enter the unrecognized-reply pool. · Revoking a sign-in now clears the signed timestamp too. · Self-heal for a torn signed state. · Every revocation is now logged with its reason.
-
-**UI**: The undo entry is now one compact row per target. · New "Paused" section: pausing no longer hides a target. · The entry menu now shows the actual state instead of a static label.
-
-**工程**: The make-up predicate gains a target-scoped overload. · The trigger-policy test is now part of the gate.
 
 [Full changelog →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
 

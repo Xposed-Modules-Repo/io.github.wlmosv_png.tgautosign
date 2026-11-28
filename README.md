@@ -20,7 +20,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&labelColor=3d3d3d&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=3d3d3d&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases)
 [![API](https://img.shields.io/badge/libxposed-API%20102-8e44ad?labelColor=3d3d3d)](https://github.com/LSPosed/LSPlant)
-[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/LICENSE)
 [![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-8e44ad?labelColor=3d3d3d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
 
 **[下载最新版 APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)** · [源码仓库](https://github.com/wlmosv-png/TGAutoSign)
@@ -202,25 +202,19 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 
 ## 更新日志 · Changelog
 
+### v1.7.3 (173) — 2026-11-29
+
+**修复**：Telegram 13.3 上账号数虚高（2 个账号显示 4 个） · 非连续槽位下的遍历遗漏 · 同一版本号的两个渠道混淆名不同，映射表按版本分档必然失配 · 运行时自愈从未真正执行 · 自愈结果不落盘，每次冷启动重扫 · 主线程扫描宿主 dex 导致 Telegram 卡死 · 解析失败被永久缓存，挡住后续恢复 · 父类为 Object 的结构契约恒真，会放行错类 · 生产判定链用「首个命中」，与另外两处「最强匹配」不一致 · 「签到成功，抽奖冷却中」被判不出 · 归类原因在重试后永久不可见 · 重试计数跨天不归零，第二天永久「重试已用尽」 · 删除目标后重新添加同一个 bot，会继承旧的重试状态 · 重启后首次判定误报「链路不健康」
+
+**变更**：构建版本号定为 1.7.3 (173)
+
+**测试**：单测覆盖判定与状态层
+
 ### v1.7.2 (172) — 2026-11-13
 
 **新增**：宿主符号运行时自愈 · 符号解析失败时输出明确状态
 
 **修复**：APK 条目未对齐导致 Android 11+ 拒绝安装 · 判定命中改取最强匹配，不再由词表顺序决定 · 文档类措辞不再吞掉明确结论 · 跨天状态泄漏导致目标被永久钉死 · 面板公告与额度判断的边界收紧
-
-### v1.7.1 (171) — 2026-11-01
-
-**修复**：目标固定时刻不再被全局窗口旁路 · 心跳不再绕过签到门禁 · 补签时段起点按目标时刻计算 · 面板公告不再被误判为签到失败 · 真失败句仍判失败
-
-**新增**：手动撤销「今日已签」
-
-**修复**：已有成功结论后，自动判定不再翻转它 · 已签目标不再进「未识别回复」池 · 撤销已签时同步清掉签到时刻 · 状态撕裂自愈 · 撤销动作全部留痕
-
-**修复**：命令式重复提示现在直接判为已签
-
-**界面**：撤销入口重做：一行一个「撤销」，点开再选 · 新增「已暂停」列表 —— 暂停不再等于消失 · 条目操作菜单显示真实状态 · 「标记为未签」也进了条目操作菜单
-
-**工程**：补签判据新增目标维度重载 · 门禁补入触发策略测试 · 13 条真阳性用例
 
 [完整更新日志 →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
 
