@@ -27,6 +27,8 @@ The control panel lives inside Telegram: send `/jmb` in any chat.
 
 by **wlmosv** · if it's useful, [star the source repo](https://github.com/wlmosv-png/TGAutoSign)
 
+<sub>[Full FAQ](docs/FAQ.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)</sub>
+
 </div>
 
 ---
@@ -87,15 +89,15 @@ Each page shown in dark / light
 
 | Main panel · Dark | Main panel · Light |
 | --- | --- |
-| ![Main panel·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-main-dark.png) | ![Main panel·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-main-light.png) |
+| ![Main panel·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-dark.png) | ![Main panel·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-light.png) |
 
 | Targets · Dark | Targets · Light |
 | --- | --- |
-| ![Targets·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-targets-dark.png) | ![Targets·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-targets-light.png) |
+| ![Targets·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-dark.png) | ![Targets·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-light.png) |
 
 | Settings · Dark | Settings · Light |
 | --- | --- |
-| ![Settings·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-settings-dark.png) | ![Settings·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-settings-light.png) |
+| ![Settings·Dark](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-dark.png) | ![Settings·Light](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-light.png) |
 
 ## What it does
 
@@ -121,8 +123,8 @@ The module matches by host package first, then falls back to flag-class capabili
 
 | Client | Package | Status |
 | --- | --- | --- |
-| Telegram (Play / default) | `org.telegram.messenger` | ✅ tested on 13.1.1; **13.2.0 adapted** |
-| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ tested; **13.2.0 adapted** |
+| Telegram (Play / default) | `org.telegram.messenger` | ✅ **tested on 13.3.1**; auto-adapts |
+| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ **tested on 13.3.1**; auto-adapts |
 | Nagram (NextAlone) | `xyz.nextalone.nagram` | ✅ tested on 12.10.3 |
 | Nagram XF | `fork.risin42.nagramx` | ✅ tested |
 | ExteraLess (ExteraGram fork) | `com.exteraless.app` | ✅ tested on 12.10.5 |
@@ -134,9 +136,9 @@ The module matches by host package first, then falls back to flag-class capabili
 | Other Telegram-Android forks | any | injects if flag classes are intact |
 | Telegram X | — | ❌ not injected (different core) |
 
-**Version adaptation** — since Telegram **13.2.0**, R8 no longer keeps `org.telegram.messenger.*` class names (the whole-package keep rule was removed), which used to break every name-based reflection path at once. The module now carries a **host-symbol resolution layer**: legacy clients still resolve by original names (13.1.1 and older, plus all non-obfuscated forks, behave exactly as before), while new builds resolve by structural fingerprints plus a version map, and every mapped class is structurally verified. If verification fails the module reports "host version not supported" and keeps only `/jmb` commands and button learning — it never reports a fake success.
+**Version adaptation** — Telegram reshuffles internal class names every major release, and different channels (Play / direct) of the same version use different names. The module **resolves the host itself at runtime** (parsing the APK's dex by structural fingerprint), caches the result locally, and skips rescanning on the next launch — **no module update needed after a Telegram update**. If resolution fails it explicitly reports "host not supported" and keeps only `/jmb` commands and button learning — it never reports a fake success. See [Architecture](docs/ARCHITECTURE.md).
 
-Adapted for the whole Telegram **12.10.x / 13.0.x / 13.1.x** line, and **13.2.0+**.
+Verified on Telegram **12.10.x / 13.0.x / 13.1.x / 13.2.x / 13.3.x**.
 
 > ⚠️ **Scope**: LSPosed only enables the official client by default. If you use a third-party client, tick **that client** in the module's scope as well.
 
@@ -155,29 +157,19 @@ Adapted for the whole Telegram **12.10.x / 13.0.x / 13.1.x** line, and **13.2.0+
 
 ## FAQ
 
-**Tapped the button but nothing was added**
+**Q: Nothing happens after installing, `/jmb` doesn't open**
+Is the module enabled in LSPosed? Is the scope ticked? **Fully stop Telegram** and reopen it (not just pressing Home).
 
-Check the auto-learn switch under Settings → Learning, or add the target manually via `/jmb` → Add target. If it still won't add, make sure the scope is ticked and fully restart Telegram.
+**Q: Check-in isn't working / status stuck at "unconfirmed"**
+Run `/jmb → Self-check`. If all anchors are green, the module is fine — the issue is the bot's reply wording.
 
-**The bot uses buttons instead of text — does that work?**
+**Q: It says "reply not recognized, add a keyword"**
+The bot replied but the wording isn't in the word list. Check `/jmb → Unrecognized replies`, then add one under `Settings → Verdict keywords`.
 
-Yes. Tapping once teaches it (the list shows a type badge) and it replays daily. Buttons that merely open a web page or a game (no callback data) are never mis-learned.
+**Q: I set 12:00, why did it sign at another time?**
+The schedule isn't the only trigger. Opening Telegram, network recovery, and entering the window all trigger it. As long as today is unsigned, any trigger will do it.
 
-**It works on the official client but not my third-party one**
-
-Those clients are supported (see the matrix above), but scope only includes the official client by default. Tick your client in LSPosed, then fully restart Telegram.
-
-**Signing isn't working — what do I do?**
-
-Run `/jmb` → **Self-check** to verify the reflection anchors, then check the built-in log view for injection and signing records. Still stuck? Export the log together with your client name and version, and open an issue.
-
-**How do I migrate to a new phone or account?**
-
-On the old device: `/jmb` → **Export**. On the new one, drop the json into `Android/data/<client package>/files/tgautosign/` and import it. Import merges — it never wipes.
-
-**Update says "signature mismatch"**
-
-You installed a debug build. Uninstall it, then install the official APK from this page. Official builds upgrade over each other in place, and your data is kept.
+**[Full FAQ →](docs/FAQ.md)** · [Architecture →](docs/ARCHITECTURE.md) · [Building →](docs/BUILDING.md) · [Privacy →](PRIVACY.md) · [Security →](SECURITY.md) · [Contributing →](CONTRIBUTING.md)
 
 ---
 

@@ -29,6 +29,8 @@
 
 作者 **wlmosv** · 好用的话 [给源码仓库点个 Star](https://github.com/wlmosv-png/TGAutoSign)
 
+<sub>[完整 FAQ](docs/FAQ.md) · [架构](docs/ARCHITECTURE.md) · [构建](docs/BUILDING.md) · [隐私](PRIVACY.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md)</sub>
+
 </div>
 
 ---
@@ -89,15 +91,15 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 
 | 主面板 · 暗色 | 主面板 · 亮色 |
 | --- | --- |
-| ![主面板·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-main-dark.png) | ![主面板·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-main-light.png) |
+| ![主面板·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-dark.png) | ![主面板·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-light.png) |
 
 | 目标列表 · 暗色 | 目标列表 · 亮色 |
 | --- | --- |
-| ![目标列表·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-targets-dark.png) | ![目标列表·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-targets-light.png) |
+| ![目标列表·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-dark.png) | ![目标列表·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-light.png) |
 
 | 设置 · 暗色 | 设置 · 亮色 |
 | --- | --- |
-| ![设置·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-settings-dark.png) | ![设置·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/screenshots/shot-settings-light.png) |
+| ![设置·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-dark.png) | ![设置·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-light.png) |
 
 ## 它能做什么 · What it does
 
@@ -126,7 +128,7 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 | 客户端 · Client | 包名 · Package | 状态 · Status |
 | --- | --- | --- |
 | Telegram（Play / 默认渠道）| `org.telegram.messenger` | ✅ 13.1.1 实测 · **13.2.0 已适配** · *tested on 13.1.1; 13.2.0 adapted* |
-| Telegram（官网直连版）| `org.telegram.messenger.web` | ✅ 实测 · **13.2.0 已适配** · *tested; 13.2.0 adapted* |
+| Telegram（官网直连版）| `org.telegram.messenger.web` | ✅ **13.3.1 实测** · 自动适配 · *tested on 13.3.1; auto-adapts* |
 | Nagram（NextAlone）| `xyz.nextalone.nagram` | ✅ 12.10.3 实测 · *tested* |
 | Nagram XF | `fork.risin42.nagramx` | ✅ 实测 · *tested* |
 | ExteraLess | `com.exteraless.app` | ✅ 12.10.5 实测 · *tested* |
@@ -138,7 +140,8 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 | 其它 Telegram-Android fork | 任意 | 标志类齐全即注入 · *injects if flags intact* |
 | Telegram X | — | ❌ 不注入（换内核）· *not injected* |
 
-**版本适配说明 · Version adaptation**：Telegram **13.2.0** 起 R8 不再保留 `org.telegram.messenger.*` 的类名（官方混淆规则删除了整包 keep），过去「按原名反射」的取数方式会整条失效。模块内置**宿主符号解析层**：旧版仍按原名直查（13.1.1 及更早、以及所有不混淆的第三方 fork 行为逐字不变），新版按结构指纹与版本映射解析，并对映射结果做结构校验 —— 校验不过就明确报「宿主版本未适配」并只保留 `/jmb` 命令与按钮学习，绝不假装适配成功。
+**版本适配 · Version adaptation**：Telegram 每个大版本都会重排内部类名，同一版本的不同渠道（Play / 官网）混淆名也不相同。模块在运行时**自己解析宿主**（读取 APK 的 dex 按结构指纹定位），解析结果缓存到本地，下次启动免扫描 —— **Telegram 更新后无需等待模块发版**。解析失败时会明确报「宿主未适配」并只保留 `/jmb` 命令与按钮学习，绝不假装适配成功。原理见 [架构说明](docs/ARCHITECTURE.md)。
+*Telegram reshuffles internal class names every major release — and different channels (Play / direct) of the same version use different names. The module **resolves the host itself at runtime** (parsing the APK's dex by structural fingerprint), caches the result locally, and skips rescanning next launch — **no module update needed after a Telegram update**. If resolution fails it explicitly reports "host not supported" and keeps only `/jmb` commands and button learning — it never fakes a successful adaptation. See [Architecture](docs/ARCHITECTURE.md).*
 *Since Telegram **13.2.0**, R8 no longer keeps `org.telegram.messenger.*` class names. The module ships a host-symbol resolution layer: legacy clients still resolve by original names (13.1.1 and older, plus all non-obfuscated forks, behave exactly as before); new builds resolve by structural fingerprints and a version map, and every mapped class is structurally verified. If verification fails the module reports "host version not supported" and keeps only the `/jmb` commands and button learning — it never fakes a successful adaptation.*
 
 > ⚠️ **作用域 · Scope**：LSPosed 里默认只勾了官方版。用第三方客户端，请把**对应客户端**也勾进模块作用域。
@@ -162,41 +165,19 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 
 ## 常见问题 · FAQ
 
-**Q：点了按钮没有添加 / Tapped the button but nothing was added**
+**Q：装完没反应，`/jmb` 也打不开**
+LSPosed 里模块启用了吗？作用域勾了吗？**完全停止 Telegram** 再重开（不是返回桌面）。
 
-检查「设置 → 学习行为」里的自动学习开关；或 `/jmb` → 添加目标手动加。若仍不加，确认作用域已勾选、并完全停止 Telegram 重开。
+**Q：签到没生效 / 状态一直「未确定」**
+`/jmb → 自诊断` 看链路自检。锚点全绿说明模块正常，问题在 bot 回复内容。
 
-*Check the auto-learn switch under Settings → Learning, or add the target manually via `/jmb` → Add target. If it still won't add, make sure the scope is ticked and fully restart Telegram.*
+**Q：显示「回复认不出，可补判定词」**
+bot 回了但措辞不在词表里。`/jmb → 未识别回复` 看原文，然后到 `设置 → 回复判定词` 补一条。
 
-**Q：机器人是点按钮不发文字的那种 / The bot uses buttons, not text**
+**Q：设置了 12 点，为什么别的时刻也签了**
+定时不是唯一触发源。打开 Telegram、网络恢复、进入窗口都会触发。只要当天没签，任一个都会让它签。
 
-能。点一次按钮即学会（列表里带类型标记），之后每天自动重放。若按钮是打开网页或游戏类（无回调数据），不会误学。
-
-*Yes. Tapping once teaches it (the list shows a type badge) and it replays daily. Buttons that only open a web page or game (no callback data) are never mis-learned.*
-
-**Q：官方版能用，第三方客户端用不了 / Works on the official client but not a third-party one**
-
-模块已支持这些客户端（见支持矩阵），但作用域默认只勾了官方版 —— 到 LSPosed 里把对应客户端勾进模块作用域，再完全停止 Telegram 重开。
-
-*Those clients are supported (see the matrix), but scope only includes the official client by default — tick your client in LSPosed, then fully restart Telegram.*
-
-**Q：签到没生效怎么办 / Signing isn't working**
-
-`/jmb` → 自诊断看反射锚点是否正常；运行日志查注入与签到记录；仍未解决就导出运行日志，附客户端名称与版本提 Issue。
-
-*Run `/jmb` → Self-check to verify the reflection anchors, then inspect the log view. Still stuck? Export the log with your client name and version and open an issue.*
-
-**Q：怎么迁移到新手机 / 新账号 / Migrating to a new phone or account**
-
-旧环境 `/jmb` → 导出配置；新环境把 json 放进 `Android/data/<客户端包名>/files/tgautosign/` 后导入。导入只合并不清空。
-
-*On the old device: `/jmb` → Export. On the new one: drop the json into `Android/data/<client package>/files/tgautosign/` and import. Import merges, never wipes.*
-
-**Q：升级提示「与已安装应用签名不同」/ "Signature mismatch" when updating**
-
-装到了调试包。先卸载再装本页正式版；正式包之间可直接覆盖升级，签到数据不丢。
-
-*You installed a debug build. Uninstall it, then install the official APK from here. Official builds upgrade over each other in place — your data is kept.*
+**[完整 FAQ →](docs/FAQ.md)** · [架构说明 →](docs/ARCHITECTURE.md) · [构建方法 →](docs/BUILDING.md) · [隐私说明 →](PRIVACY.md) · [安全报告 →](SECURITY.md) · [参与贡献 →](CONTRIBUTING.md)
 
 ---
 
