@@ -69,6 +69,10 @@ Telegram 13.2.0 起，官方 proguard 规则删掉了 `-keep class org.telegram.
 
 13.3.1 实测：Play 版 `tp/vs/c1/y10/...`，官网版 `pp/ss/e1/a20/...` —— versionCode 只差 8，9 个名字没有一个相同。
 
+13.4.0 起变化更深一层：R8 把整个 `org.telegram.messenger` 包的类**搬进了默认包**
+（`MessagesController` → `e47`、`UserConfig` → `gyb`、`BaseController` → `tb0`）。
+因此候选池不能只收带包名前缀的类，否则两万类里只剩个位数候选，结构自愈会整体失效。
+
 ### 三级解析
 
 ```
