@@ -15,11 +15,11 @@
 Tap the bot's check-in button in Telegram once — then never think about it again.
 The control panel lives inside Telegram: send `/jmb` in any chat.
 
-[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
-[![API](https://img.shields.io/badge/libxposed-API%20102-2b7a5b?labelColor=16181d)](https://github.com/LSPosed/LSPlant)
-[![License](https://img.shields.io/badge/license-GPLv3-2b7a5b?labelColor=16181d)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/LICENSE)
-[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-2b7a5b?labelColor=16181d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
+[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
+[![API](https://img.shields.io/badge/libxposed-API%20102-8e44ad?labelColor=3d3d3d)](https://github.com/LSPosed/LSPlant)
+[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-8e44ad?labelColor=3d3d3d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
 
 **[Download the latest APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)** · [Source repo](https://github.com/wlmosv-png/TGAutoSign)
 
@@ -124,7 +124,7 @@ The module matches by host package first, then falls back to flag-class capabili
 | Client | Package | Status |
 | --- | --- | --- |
 | Telegram (Play / default) | `org.telegram.messenger` | ✅ **tested on 13.3.1**; auto-adapts |
-| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ **tested on 13.4.0**; auto-adapts |
+| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ **tested on 13.3.1**; auto-adapts |
 | Nagram (NextAlone) | `xyz.nextalone.nagram` | ✅ tested on 12.10.3 |
 | Nagram XF | `fork.risin42.nagramx` | ✅ tested |
 | ExteraLess (ExteraGram fork) | `com.exteraless.app` | ✅ tested on 12.10.5 |
