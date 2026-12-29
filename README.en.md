@@ -15,11 +15,11 @@
 Tap the bot's check-in button in Telegram once — then never think about it again.
 The control panel lives inside Telegram: send `/jmb` in any chat.
 
-[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
-[![API](https://img.shields.io/badge/libxposed-API%20102-8e44ad?labelColor=3d3d3d)](https://github.com/LSPosed/LSPlant)
-[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
-[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-8e44ad?labelColor=3d3d3d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
+[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
+[![API](https://img.shields.io/badge/libxposed-API%20102-2b7a5b?labelColor=16181d)](https://github.com/LSPosed/LSPlant)
+[![License](https://img.shields.io/badge/license-GPLv3-2b7a5b?labelColor=16181d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-2b7a5b?labelColor=16181d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
 
 **[Download the latest APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)** · [Source repo](https://github.com/wlmosv-png/TGAutoSign)
 
@@ -124,7 +124,7 @@ The module matches by host package first, then falls back to flag-class capabili
 | Client | Package | Status |
 | --- | --- | --- |
 | Telegram (Play / default) | `org.telegram.messenger` | ✅ **tested on 13.3.1**; auto-adapts |
-| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ **tested on 13.3.1**; auto-adapts |
+| Telegram (direct APK) | `org.telegram.messenger.web` | ✅ **tested on 13.4.0**; auto-adapts |
 | Nagram (NextAlone) | `xyz.nextalone.nagram` | ✅ tested on 12.10.3 |
 | Nagram XF | `fork.risin42.nagramx` | ✅ tested |
 | ExteraLess (ExteraGram fork) | `com.exteraless.app` | ✅ tested on 12.10.5 |
@@ -175,7 +175,23 @@ The schedule isn't the only trigger. Opening Telegram, network recovery, and ent
 
 ## 更新日志 · Changelog
 
-### v1.7.4 (174) — 2026-12-01
+### v1.7.6 (176) — 2026-12-29
+
+**新增功能**: Added batch text messaging. · Added opening a target's chat. · Added automatic release of pending-confirmation targets after cooldown. · Added a dedicated trigger path for automatic retry.
+
+**Improved**: Automatic retry now respects per-target fixed times. · Opening Telegram no longer gets blocked by the auto-check cooldown. · Fixed-time gating is now evaluated per target. · Menu and icon reorganization.
+
+**Fixed**: Fixed send spacing failing after the process resumes from system freeze. · Fixed wrong account attribution for send-triggered checks. · Fixed automatic retry re-sending targets already signed today. · Fixed targets being re-marked pending right after automatic release. · Fixed missing pending timestamps preventing automatic release. · Fixed leftover pending-timestamp keys after target deletion. · Fixed batch messaging getting stuck in queued state. · Fixed duplicate queueing of the same target during the send-slot wait.
+
+**测试**: Added logic tests and source-level guards.
+
+### v1.7.5 (175) — 2026-12-15
+
+**判定体系**: Reworked sign-in reply verdict to separate sign context from success evidence. · Added reply-association context pass-through across all verdict entry points. · Added a context-release decision for reliable reply association. · Added action-completion as a success evidence class. · Clarified the boundary between acknowledgment and completion; acknowledgment is not treated as success.
+
+**安全守卫**: Preserved and reinforced failure-evidence priority. · Preserved negation, announcement, tutorial, help, and panel filtering. · Strengthened persistence safety gating.
+
+**测试与验证**: Added dedicated tests for trigger-context binding. · Completed on-device verification.
 
 **Telegram 兼容性**: Reworked internal host symbol identification to reduce reliance on a fixed package structure. · Improved the symbol cache with host build fingerprint validation. · Improved automatic retry and recovery after symbol resolution failures. · Added a timeout for host structure parsing and improved exception handling. · Improved compatibility diagnostics for locating issues caused by host version changes.
 
@@ -184,14 +200,6 @@ The schedule isn't the only trigger. Opening Telegram, network recovery, and ent
 **签到目标与数据展示**: Fixed inconsistency between account statistics and target counts. · Improved data consistency in multi-account scenarios. · Improved account identification and diagnostic information.
 
 **稳定性与测试**: Added host compatibility regression checks. · Improved tests for account identification and candidate matching. · Added checks for safe handling in abnormal scenarios. · Integrated the above checks into the build verification pipeline.
-
-### v1.7.3 (173) — 2026-11-29
-
-**Fixed**: Account count inflated on Telegram 13.3 (2 accounts shown as 4). · Traversal missed non-contiguous account slots. · Two channels of the same version use different obfuscated names; per-version mapping cannot work. · Runtime self-healing never actually ran. · Self-healing results were not persisted, forcing a rescan on every cold start. · Scanning host dex on the main thread froze Telegram. · Failed lookups were cached permanently, blocking later recovery. · Contracts checking only "superclass is Object" were always true and admitted wrong classes. · The production verdict chain used first-match while two other chains used strongest-match. · Classification reason became permanently invisible after a retry. · Retry counter did not reset across days, causing a permanent "retries exhausted" state. · Re-adding the same bot after deletion inherited stale retry state. · False "unhealthy chain" report on the first verdict after a restart.
-
-**Changed**: Build version locked to 1.7.3 (173).
-
-**测试**: Unit tests cover the verdict and state layers.
 
 [Full changelog →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
 

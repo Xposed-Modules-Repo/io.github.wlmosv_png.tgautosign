@@ -17,11 +17,11 @@
 回调按钮、文本指令、群签到都支持；签到窗口、断网补签、多账号隔离、限流退避内置。
 管理面板就在 Telegram 内 —— 任意聊天发 `/jmb`。
 
-[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&labelColor=3d3d3d&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=3d3d3d&color=8e44ad)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases)
-[![API](https://img.shields.io/badge/libxposed-API%20102-8e44ad?labelColor=3d3d3d)](https://github.com/LSPosed/LSPlant)
-[![License](https://img.shields.io/badge/license-GPLv3-8e44ad?labelColor=3d3d3d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
-[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-8e44ad?labelColor=3d3d3d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
+[![Latest Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&labelColor=16181d&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=16181d&color=2b7a5b)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases)
+[![API](https://img.shields.io/badge/libxposed-API%20102-2b7a5b?labelColor=16181d)](https://github.com/LSPosed/LSPlant)
+[![License](https://img.shields.io/badge/license-GPLv3-2b7a5b?labelColor=16181d)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+[![Telegram Group](https://img.shields.io/badge/Telegram-Join%20Group-2b7a5b?labelColor=16181d&logo=telegram&logoColor=white)](https://t.me/+V2Oyu8pSubs4ZjE0)
 
 **[下载最新版 APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest)** · [源码仓库](https://github.com/wlmosv-png/TGAutoSign)
 
@@ -128,7 +128,7 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 | 客户端 · Client | 包名 · Package | 状态 · Status |
 | --- | --- | --- |
 | Telegram（Play / 默认渠道）| `org.telegram.messenger` | ✅ 13.1.1 实测 · **13.2.0 已适配** · *tested on 13.1.1; 13.2.0 adapted* |
-| Telegram（官网直连版）| `org.telegram.messenger.web` | ✅ **13.3.1 实测** · 自动适配 · *tested on 13.3.1; auto-adapts* |
+| Telegram（官网直连版）| `org.telegram.messenger.web` | ✅ **13.4.0 实测** · 自动适配 · *tested on 13.4.0; auto-adapts* |
 | Nagram（NextAlone）| `xyz.nextalone.nagram` | ✅ 12.10.3 实测 · *tested* |
 | Nagram XF | `fork.risin42.nagramx` | ✅ 实测 · *tested* |
 | ExteraLess | `com.exteraless.app` | ✅ 12.10.5 实测 · *tested* |
@@ -183,7 +183,23 @@ bot 回了但措辞不在词表里。`/jmb → 未识别回复` 看原文，然�
 
 ## 更新日志 · Changelog
 
-### v1.7.4 (174) — 2026-12-01
+### v1.7.6 (176) — 2026-12-29
+
+**新增功能**：新增批量群发文本 · 新增目标会话跳转 · 新增待确认冷却到期自动解除 · 新增自动重试的独立触发通道
+
+**改进**：自动重试遵守目标固定时刻 · 用户主动打开 TG 不再被自动检查冷却拦截 · 固定时刻改为目标级判定 · 菜单与图标整理
+
+**修复**：修复发送间隔约束在系统冻结恢复后失效 · 修复发送触发的账号归属错误 · 修复自动重试重复发送当日已签目标 · 修复自动解除后目标被重新标记为待确认 · 修复待确认置位时间缺失导致无法自动解除 · 修复删除目标后残留待确认时间戳键 · 修复批量群发长期停留在排队状态 · 修复槽位等待期间重复触发同一目标
+
+**测试**：补充逻辑测试与源码守卫
+
+### v1.7.5 (175) — 2026-12-15
+
+**判定体系**：重构签到回复判定，将签到语境与成功证据分离 · 新增回复关联上下文透传，覆盖全部判定入口 · 新增可靠关联的语境放行裁定 · 新增动作完成类成功证据 · 明确受理与完成的边界，受理不判成功
+
+**安全守卫**：保留并强化失败证据优先级 · 保留否定、公告、教程、帮助、面板过滤 · 强化持久化安全门控
+
+**测试与验证**：新增触发语境绑定专项测试 · 完成真机运行验证
 
 **Telegram 兼容性**：重构宿主内部符号识别机制，降低对固定包名结构的依赖 · 优化符号缓存机制，增加宿主构建指纹校验 · 改进符号解析失败后的自动重试与恢复机制 · 增加宿主结构解析超时控制，完善异常处理 · 优化兼容性诊断信息，便于定位宿主版本变化引起的问题
 
@@ -192,14 +208,6 @@ bot 回了但措辞不在词表里。`/jmb → 未识别回复` 看原文，然�
 **签到目标与数据展示**：修复账号统计与签到目标数量不一致的问题 · 优化多账号场景下的数据统计一致性 · 完善账号识别及诊断信息
 
 **稳定性与测试**：增加宿主兼容性回归检查 · 完善账号识别与候选匹配测试 · 增加异常场景下的安全处理检查 · 将相关检查纳入构建验证流程
-
-### v1.7.3 (173) — 2026-11-29
-
-**修复**：Telegram 13.3 上账号数虚高（2 个账号显示 4 个） · 非连续槽位下的遍历遗漏 · 同一版本号的两个渠道混淆名不同，映射表按版本分档必然失配 · 运行时自愈从未真正执行 · 自愈结果不落盘，每次冷启动重扫 · 主线程扫描宿主 dex 导致 Telegram 卡死 · 解析失败被永久缓存，挡住后续恢复 · 父类为 Object 的结构契约恒真，会放行错类 · 生产判定链用「首个命中」，与另外两处「最强匹配」不一致 · 「签到成功，抽奖冷却中」被判不出 · 归类原因在重试后永久不可见 · 重试计数跨天不归零，第二天永久「重试已用尽」 · 删除目标后重新添加同一个 bot，会继承旧的重试状态 · 重启后首次判定误报「链路不健康」
-
-**变更**：构建版本号定为 1.7.3 (173)
-
-**测试**：单测覆盖判定与状态层
 
 [完整更新日志 →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
 
