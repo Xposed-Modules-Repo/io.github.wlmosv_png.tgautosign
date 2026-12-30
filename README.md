@@ -1,12 +1,12 @@
 <div align="center">
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/banner-light.svg">
-    <img src="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/banner-light.svg" alt="TGAutoSign" width="100%">
-  </picture>
+  <a href="https://github.com/wlmosv-png/TGAutoSign/releases/download/176-1.7.6/TGAutoSign-v11-showcase.mp4"><img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/showcase-v11-cover.jpg" alt="观看 60 秒功能演示 · 1080p / 60 帧 / 含音乐" width="100%"></a>
 </p>
+
+<p align="center"><a href="https://github.com/wlmosv-png/TGAutoSign/releases/download/176-1.7.6/TGAutoSign-v11-showcase.mp4">观看 60 秒功能演示 · 1080p / 60 帧 / 含音乐</a></p>
+
+<!-- GitHub READMEs do not reliably embed external MP4 players. The poster links to the original release asset. -->
 
 <p align="center"><b>中文</b> · <a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/README.en.md">English</a></p>
 
@@ -75,31 +75,37 @@ sha256sum TGAutoSign-*.apk                     # 比对 Release 里的 sha256sum
 
 ## 界面一览 · Screenshots
 
+真实模块截图由 `/jmb shots` 导出，目标名为占位文本；上方视频为功能动画示意。
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/hero-light.png">
-    <img src="https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/hero-light.png" alt="TGAutoSign 界面一览" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/overview-dark-v11.jpg">
+    <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/overview-light-v11.jpg" alt="TGAutoSign overview: main panel, targets, settings" width="100%">
   </picture>
 </p>
 
-**主面板** · **目标列表** — 截图由模块自带的 `/jmb shots` 导出，非手工截屏；目标名已替换为占位文本。
+<details>
+<summary>展开原始截图 · 深色 / 浅色对照</summary>
 
-**英文界面 · English UI** — 内置，无需设置，英文设备装上即是英文
+### 管理面板
 
-同一页面的暗色 / 亮色对照
-
-| 主面板 · 暗色 | 主面板 · 亮色 |
+| Dark | Light |
 | --- | --- |
-| ![主面板·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-dark.png) | ![主面板·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-main-light.png) |
+| <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-main-dark.png" alt="管理面板 dark" width="360"> | <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-main-light.png" alt="管理面板 light" width="360"> |
 
-| 目标列表 · 暗色 | 目标列表 · 亮色 |
-| --- | --- |
-| ![目标列表·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-dark.png) | ![目标列表·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-targets-light.png) |
+### 签到目标
 
-| 设置 · 暗色 | 设置 · 亮色 |
+| Dark | Light |
 | --- | --- |
-| ![设置·暗色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-dark.png) | ![设置·亮色](https://cdn.jsdelivr.net/gh/wlmosv-png/TGAutoSign@master/docs/assets/shot-settings-light.png) |
+| <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-targets-dark.png" alt="签到目标 dark" width="360"> | <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-targets-light.png" alt="签到目标 light" width="360"> |
+
+### 设置
+
+| Dark | Light |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-settings-dark.png" alt="设置 dark" width="360"> | <img src="https://raw.githubusercontent.com/wlmosv-png/TGAutoSign/master/docs/assets/shot-settings-light.png" alt="设置 light" width="360"> |
+
+</details>
 
 ## 它能做什么 · What it does
 
