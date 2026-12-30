@@ -8,19 +8,25 @@
 
 </div>
 
-# TGAutoSign
+<div align="center">
 
-**中文** · [English](https://github.com/wlmosv-png/TGAutoSign/blob/master/README.en.md)
+<h1>TGAutoSign</h1>
+<p><b>中文</b> · <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/README.en.md">English</a></p>
+<h3>点一次，之后交给它。</h3>
+<p>按钮学习 · 灵活定时 · 回复确认 · 多账号隔离</p>
+<p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><img src="https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=%E7%89%88%E6%9C%AC&labelColor=18232d&color=3b877e&style=flat" alt="Release"></a>
+<a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases"><img src="https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&labelColor=18232d&color=3b877e&style=flat" alt="Downloads"></a>
+<a href="https://github.com/wlmosv-png/TGAutoSign/stargazers"><img src="https://img.shields.io/github/stars/wlmosv-png/TGAutoSign?label=Stars&labelColor=18232d&color=3b877e&style=flat" alt="Stars"></a>
+<a href="https://github.com/libxposed/api"><img src="https://img.shields.io/badge/libxposed-API%20102%2B?label=libxposed&labelColor=18232d&color=3b877e&style=flat" alt="API"></a>
+<a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-GPLv3?label=license&labelColor=18232d&color=3b877e&style=flat" alt="License"></a>
+<a href="https://t.me/+V2Oyu8pSubs4ZjE0"><img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4?logo=telegram&labelColor=18232d&color=3b877e&style=flat" alt="Community"></a></p>
+<p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><b>下载正式版</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md"><b>更新日志</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md"><b>FAQ</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign"><b>源码与反馈</b></a></p>
+<p>管理面板就在 Telegram 内，发送 <code>/jmb</code> 即可打开。</p>
+<sub>by wlmosv · Android 8.0+ · Root · libxposed API 102+</sub>
 
-[![Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?color=397e76)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest) [![libxposed](https://img.shields.io/badge/libxposed-API_102%2B-397e76)](https://github.com/libxposed/api) [![License](https://img.shields.io/badge/license-GPLv3-397e76)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+</div>
 
-**学会一次，按时执行，看结果再记已签。**
-
-运行在 Telegram 内的 LSPosed 签到模块，任意聊天发送 `/jmb` 打开管理面板。支持学习签到按钮、配置文本指令与群目标，由模块安排执行并识别回复；不是独立 Telegram 客户端，也不是账号托管服务。
-
-**[下载正式 APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest) · [源码仓库](https://github.com/wlmosv-png/TGAutoSign) · [完整更新日志](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md) · [常见问题](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md)**
-
-> **当前正式版：1.7.6（176）。** 需要 Android 8.0+（API 26）、Root，以及支持 **libxposed API 102+** 的 LSPosed 兼容框架。模块随 Telegram 进程运行，进程停止时无法执行；不支持 Telegram X。
+---
 
 ## 先用起来
 
@@ -68,6 +74,7 @@
 <details>
 <summary>展开原始截图 · 深色 / 浅色对照</summary>
 
+
 ### 管理面板
 
 | Dark | Light |
@@ -90,6 +97,10 @@
 
 ## 兼容性与边界
 
+<details>
+<summary>兼容性详情与支持边界</summary>
+
+
 **正式版验证依据：**1.7.6 更新日志记录 **Telegram 13.4.6（74211）**。此前版本记录过 13.3.1／13.4.0 与若干第三方客户端；历史测试不代表每个客户端当前最新版都已重新验证。
 
 | 客户端 | 作用域与适用条件 |
@@ -101,7 +112,12 @@
 
 宿主更新后可通过后台结构解析与本地缓存减少对版本映射表的依赖，**不等于承诺适配所有未来版本**。失败时查看自诊断中的未适配提示，并带日志反馈。原理见[架构说明](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/ARCHITECTURE.md)。
 
+</details>
+
 ## 隐私、联网与备份
+
+<details>
+<summary>隐私、联网与备份说明</summary>
 
 - 不要求单独提交验证码、账号密码或 Telegram API 凭据。模块通过宿主执行操作，并继承宿主进程的能力；不能宣传成“技术上无法接触消息”。
 - 签到配置与状态本地保存。Telegram 签到操作仍经 Telegram 联网；更新检查可关闭，下载更新也会连接发布资源地址。
@@ -111,7 +127,12 @@
 
 [隐私详情](https://github.com/wlmosv-png/TGAutoSign/blob/master/PRIVACY.md) · [安全与正式签名指纹](https://github.com/wlmosv-png/TGAutoSign/blob/master/SECURITY.md)
 
+</details>
+
 ## 常见问题
+
+<details>
+<summary>排错与常见问题</summary>
 
 **发 `/jmb` 没反应？** 检查框架支持、模块启用状态和实际客户端的作用域，完全停止 Telegram 后重开。
 
@@ -126,6 +147,8 @@
 **装两个客户端就能同步吗？** 不能据此认定同步已配置。跨端交换依赖配套 Root 侧文件合并；配置导出／导入是另一条迁移途径。
 
 [完整 FAQ](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md) · [构建方法](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/BUILDING.md) · [参与贡献](https://github.com/wlmosv-png/TGAutoSign/blob/master/CONTRIBUTING.md)
+
+</details>
 
 ## 下载与校验
 

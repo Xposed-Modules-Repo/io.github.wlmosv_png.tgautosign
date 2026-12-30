@@ -8,19 +8,25 @@
 
 </div>
 
-# TGAutoSign
+<div align="center">
 
-[中文](https://github.com/wlmosv-png/TGAutoSign/blob/master/README.md) · **English**
+<h1>TGAutoSign</h1>
+<p><a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/README.md">中文</a> · <b>English</b></p>
+<h3>Learn once. Let it handle the routine.</h3>
+<p>Learn a button · Schedule each target · Confirm the reply</p>
+<p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><img src="https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&labelColor=18232d&color=3b877e&style=flat" alt="Release"></a>
+<a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases"><img src="https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/total?label=downloads&labelColor=18232d&color=3b877e&style=flat" alt="Downloads"></a>
+<a href="https://github.com/wlmosv-png/TGAutoSign/stargazers"><img src="https://img.shields.io/github/stars/wlmosv-png/TGAutoSign?label=Stars&labelColor=18232d&color=3b877e&style=flat" alt="Stars"></a>
+<a href="https://github.com/libxposed/api"><img src="https://img.shields.io/badge/libxposed-API%20102%2B?label=libxposed&labelColor=18232d&color=3b877e&style=flat" alt="API"></a>
+<a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-GPLv3?label=license&labelColor=18232d&color=3b877e&style=flat" alt="License"></a>
+<a href="https://t.me/+V2Oyu8pSubs4ZjE0"><img src="https://img.shields.io/badge/Telegram-Community?logo=telegram&labelColor=18232d&color=3b877e&style=flat" alt="Community"></a></p>
+<p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><b>Download APK</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md"><b>Changelog</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md"><b>FAQ</b></a> &nbsp; · &nbsp; <a href="https://github.com/wlmosv-png/TGAutoSign"><b>Source</b></a></p>
+<p>Inside Telegram. Managed with <code>/jmb</code>.</p>
+<sub>by wlmosv · Android 8.0+ · Root · libxposed API 102+</sub>
 
-[![Release](https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?color=397e76)](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest) [![libxposed](https://img.shields.io/badge/libxposed-API_102%2B-397e76)](https://github.com/libxposed/api) [![License](https://img.shields.io/badge/license-GPLv3-397e76)](https://github.com/wlmosv-png/TGAutoSign/blob/master/LICENSE)
+</div>
 
-**Learn once. Schedule it. Confirm the result.**
-
-A client-side LSPosed module, managed inside Telegram with `/jmb`. Learn a check-in button, configure a text command or add a group target; the module schedules the action and checks the reply. It is not a standalone Telegram client or a hosted account service.
-
-**[Download APK](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest) · [Source](https://github.com/wlmosv-png/TGAutoSign) · [Full changelog](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md) · [FAQ](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md)**
-
-> **Current release: 1.7.6 (176).** Requires Android 8.0+ (API 26), root and an LSPosed-compatible framework with **libxposed API 102+**. Runs with the Telegram process; it cannot execute while that process is stopped. No Telegram X support.
+---
 
 ## Start here
 
@@ -68,6 +74,7 @@ Previously exported module screenshots (`/jmb shots`), with placeholder target n
 <details>
 <summary>Expand original screenshots · dark / light</summary>
 
+
 ### Main panel
 
 | Dark | Light |
@@ -90,6 +97,9 @@ Previously exported module screenshots (`/jmb shots`), with placeholder target n
 
 ## Compatibility and limits
 
+<details>
+<summary>Compatibility details & supported clients</summary>
+
 **Release verification:** the 1.7.6 changelog records **Telegram 13.4.6 (74211)**. Earlier releases record 13.3.1/13.4.0 and several forks. Historical tests are not fresh validation of every current client build.
 
 | Client family | Scope / qualification |
@@ -101,7 +111,12 @@ Previously exported module screenshots (`/jmb shots`), with placeholder target n
 
 Host updates can trigger background structural resolution and local caching. **This reduces version-map dependence, not a promise of all future-version compatibility.** Resolution failure must be checked in self-diagnostics; keep logs for an issue. See [architecture](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/ARCHITECTURE.md).
 
+</details>
+
 ## Privacy, networking and backups
+
+<details>
+<summary>Privacy, networking & backups</summary>
 
 - No separate login code, account password or Telegram API credentials are requested. The module executes through the host client and inherits that process's capabilities; it is not technically unable to see messages.
 - Check-in configuration and state are stored locally. Telegram actions still use Telegram's network. Update checks can be disabled; downloading an update also connects to the release host.
@@ -111,7 +126,12 @@ Host updates can trigger background structural resolution and local caching. **T
 
 [Privacy details](https://github.com/wlmosv-png/TGAutoSign/blob/master/PRIVACY.md) · [Security and official signing fingerprint](https://github.com/wlmosv-png/TGAutoSign/blob/master/SECURITY.md)
 
+</details>
+
 ## FAQ
+
+<details>
+<summary>Troubleshooting & common questions</summary>
 
 **No panel?** Check framework support, module enablement and the actual client's scope, then fully restart Telegram.
 
@@ -126,6 +146,8 @@ Host updates can trigger background structural resolution and local caching. **T
 **Cross-client sync not working?** Installing two clients alone does not configure file merging; check the root-side bridge. Export/import is a separate migration path.
 
 [Full FAQ](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/FAQ.md) · [Build instructions](https://github.com/wlmosv-png/TGAutoSign/blob/master/docs/BUILDING.md) · [Contributing](https://github.com/wlmosv-png/TGAutoSign/blob/master/CONTRIBUTING.md)
+
+</details>
 
 ## Download and verify
 
