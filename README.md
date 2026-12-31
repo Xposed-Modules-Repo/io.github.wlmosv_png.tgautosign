@@ -11,7 +11,7 @@
 <div align="center">
 
 <h1>TGAutoSign</h1>
-<p><b>中文</b> · <a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/README.en.md">English</a></p>
+<p><b>中文</b> · <a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/README.en.md">English</a></p>
 <h3>点一次，之后交给它。</h3>
 <p>按钮学习 · 灵活定时 · 回复确认 · 多账号隔离</p>
 <p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><img src="https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=%E7%89%88%E6%9C%AC&labelColor=18232d&color=3b877e&style=flat" alt="Release"></a>
@@ -158,6 +158,35 @@
 sha256sum TGAutoSign-*.apk
 apksigner verify --print-certs TGAutoSign-*.apk
 ```
+
+<details>
+<summary>已发布版本历史 · 展开详情</summary>
+
+## 更新日志 · Changelog
+
+### v1.7.7 (177) — 2026-12-31
+
+**新增功能**：TGA 命令停靠条（Canvas 胶囊，全新重绘） · /jmb 终端风拦截动画 · 项目发现卡片与三项目主题对话框 · 日志模型 v2：通道分离 + 事件码 + 统一查询 · 停靠条开关归入外观分区 · 推荐项目原始图标
+
+**改进**：日志降噪与配额治理 · 界面与渲染性能 · 设置说明逐项对齐真实行为 · 文档与首页刷新
+
+**修复**：/jmb 拦截前移到本地消息创建之前 · 不再吞掉新的 /jmb · 停靠条挂载方式修正 · /jmb 拦截不再弹发送错误气泡 · 待确认扫描尊重「忽略今日」 · fork 宿主映射按精确版本分档 · 账号状态隔离，导入与批量恢复安全 · 停止陈旧批量工作并校验缓存账号规则 · 日志页结果与稳定性 · 自动恢复限定到期目标 · 提醒证据、进度、服务端等待与跨天状态隔离 · 陈旧回调围栏与队列归属隔离 · 待确认重试加证据门槛 · 群聊禁止引用不匹配降级 · 多目标只记关联目标 · 去重键带账号前缀 · 多候选消歧两条链统一 · 命中词作用域收窄
+
+**测试**：回归单测扩充 · 门禁与装机验证
+
+### v1.7.6 (176) — 2026-12-29
+
+**新增功能**：新增批量群发文本 · 新增目标会话跳转 · 新增待确认冷却到期自动解除 · 新增自动重试的独立触发通道
+
+**改进**：自动重试遵守目标固定时刻 · 用户主动打开 TG 不再被自动检查冷却拦截 · 固定时刻改为目标级判定 · 菜单与图标整理
+
+**修复**：修复发送间隔约束在系统冻结恢复后失效 · 修复发送触发的账号归属错误 · 修复自动重试重复发送当日已签目标 · 修复自动解除后目标被重新标记为待确认 · 修复待确认置位时间缺失导致无法自动解除 · 修复删除目标后残留待确认时间戳键 · 修复批量群发长期停留在排队状态 · 修复槽位等待期间重复触发同一目标
+
+**测试**：补充逻辑测试与源码守卫
+
+[完整更新日志 →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
+
+</details>
 
 ## 许可
 

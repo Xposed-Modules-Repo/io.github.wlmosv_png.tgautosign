@@ -11,7 +11,7 @@
 <div align="center">
 
 <h1>TGAutoSign</h1>
-<p><a href="https://github.com/wlmosv-png/TGAutoSign/blob/master/README.md">中文</a> · <b>English</b></p>
+<p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/blob/main/README.md">中文</a> · <b>English</b></p>
 <h3>Learn once. Let it handle the routine.</h3>
 <p>Learn a button · Schedule each target · Confirm the reply</p>
 <p><a href="https://github.com/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign/releases/latest"><img src="https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign?label=release&labelColor=18232d&color=3b877e&style=flat" alt="Release"></a>
@@ -157,6 +157,35 @@ Use [official releases](https://github.com/Xposed-Modules-Repo/io.github.wlmosv_
 sha256sum TGAutoSign-*.apk
 apksigner verify --print-certs TGAutoSign-*.apk
 ```
+
+<details>
+<summary>Release history · expand details</summary>
+
+## 更新日志 · Changelog
+
+### v1.7.7 (177) — 2026-12-31
+
+**新增功能**: Redrawed the TGA command dock as a canvas capsule. · Terminal-style intercept animation for commands. · Project discovery card and themed three-project dialog. · Log model v2: channel separation, event codes, unified query. · Dock toggle moved to Appearance. · Original artwork for recommended project icons.
+
+**Improved**: Log noise reduction and per-channel quotas. · Interface and rendering performance. · Settings descriptions audited against real behavior. · Documentation and homepage refresh.
+
+**Fixed**: Intercept \/jmb before local message creation. · Stop suppressing fresh \/jmb. · Dock attach fixed. · Clean \/jmb interception without send-error bubble. · Honor ignored-today in pending scan. · Scope fork host map by exact versionCode. · Isolate account state and make imports and batch recovery safe. · Stop stale batch work and validate cached account rules. · Log page integrity and stability. · Scope automatic recovery to due targets. · Scope reminder evidence, persist progress expiry, isolate server waits and day-bound retry state. · Fence stale callbacks, isolate queue owners and preserve confirmed success. · Gate pending retries on evidence, preserve budgets and reject ambiguous peer replies. · Reject group quote-mismatch fallback. · Scope verdicts to the bound target. · Key dedup by account. · Align newest-gap disambiguation. · Scope hit words to the bound target.
+
+**测试**: Regression suite expanded. · Gates and install verification.
+
+### v1.7.6 (176) — 2026-12-29
+
+**新增功能**: Added batch text messaging. · Added opening a target's chat. · Added automatic release of pending-confirmation targets after cooldown. · Added a dedicated trigger path for automatic retry.
+
+**Improved**: Automatic retry now respects per-target fixed times. · Opening Telegram no longer gets blocked by the auto-check cooldown. · Fixed-time gating is now evaluated per target. · Menu and icon reorganization.
+
+**Fixed**: Fixed send spacing failing after the process resumes from system freeze. · Fixed wrong account attribution for send-triggered checks. · Fixed automatic retry re-sending targets already signed today. · Fixed targets being re-marked pending right after automatic release. · Fixed missing pending timestamps preventing automatic release. · Fixed leftover pending-timestamp keys after target deletion. · Fixed batch messaging getting stuck in queued state. · Fixed duplicate queueing of the same target during the send-slot wait.
+
+**测试**: Added logic tests and source-level guards.
+
+[Full changelog →](https://github.com/wlmosv-png/TGAutoSign/blob/master/CHANGELOG.md)
+
+</details>
 
 ## License
 
